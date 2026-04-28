@@ -46,7 +46,7 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0B1120] font-['Inter'] text-slate-200 selection:bg-[#FF6A00]/20 selection:text-[#FF6A00] overflow-x-hidden">
+    <div className="min-h-screen bg-white font-['Inter'] text-slate-900 selection:bg-[#FF6A00]/20 selection:text-[#FF6A00] overflow-x-hidden">
       <Header />
       <main>
         <Hero />
@@ -81,31 +81,31 @@ function Header() {
   return (
     <header className={cn(
       "fixed top-0 inset-x-0 z-50 transition-all duration-300",
-      isScrolled ? "bg-[#0F172A]/80 backdrop-blur-md border-b border-slate-800 py-3 shadow-sm" : "bg-transparent py-5"
+      isScrolled ? "bg-white/80 backdrop-blur-md border-b border-slate-200 py-3 shadow-sm" : "bg-transparent py-5"
     )}>
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <img src={LogoImage} alt="AddupCommerce Logo" className="w-8 h-8 object-contain" />
-          <span className="font-bold text-xl tracking-tight text-white">AddupCommerce</span>
+          <span className="font-bold text-xl tracking-tight text-slate-900">AddupCommerce</span>
         </div>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
-          <a href="#platform" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Platform</a>
-          <a href="#solutions" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Solutions</a>
-          <a href="#customers" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Customers</a>
-          <a href="#resources" className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Resources</a>
+          <a href="#platform" className="text-sm font-medium text-slate-600 hover:text-[#FF6A00] transition-colors">Platform</a>
+          <a href="#solutions" className="text-sm font-medium text-slate-600 hover:text-[#FF6A00] transition-colors">Solutions</a>
+          <a href="#customers" className="text-sm font-medium text-slate-600 hover:text-[#FF6A00] transition-colors">Customers</a>
+          <a href="#resources" className="text-sm font-medium text-slate-600 hover:text-[#FF6A00] transition-colors">Resources</a>
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <button className="text-sm font-medium text-slate-300 hover:text-white transition-colors">Log In</button>
+          <button className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Log In</button>
           <button className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm shadow-[#FF6A00]/20 hover:shadow-md hover:shadow-[#FF6A00]/40 active:scale-95">
             Book Demo
           </button>
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+        <button className="md:hidden text-slate-900" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
           {mobileMenuOpen ? <X /> : <Menu />}
         </button>
       </div>
@@ -117,15 +117,15 @@ function Header() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[#0F172A] border-b border-slate-800 overflow-hidden"
+            className="md:hidden bg-white border-b border-slate-100 overflow-hidden"
           >
             <div className="flex flex-col p-6 gap-4">
-              <a href="#platform" className="text-base font-medium text-white">Platform</a>
-              <a href="#solutions" className="text-base font-medium text-white">Solutions</a>
-              <a href="#customers" className="text-base font-medium text-white">Customers</a>
-              <a href="#resources" className="text-base font-medium text-white">Resources</a>
-              <hr className="border-slate-800 my-2" />
-              <button className="text-base font-medium text-white text-left">Log In</button>
+              <a href="#platform" className="text-base font-medium text-slate-900">Platform</a>
+              <a href="#solutions" className="text-base font-medium text-slate-900">Solutions</a>
+              <a href="#customers" className="text-base font-medium text-slate-900">Customers</a>
+              <a href="#resources" className="text-base font-medium text-slate-900">Resources</a>
+              <hr className="border-slate-100 my-2" />
+              <button className="text-base font-medium text-slate-900 text-left">Log In</button>
               <button className="bg-[#FF6A00] text-white px-5 py-3 rounded-xl text-base font-semibold w-full text-center">
                 Book Demo
               </button>
@@ -139,7 +139,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-[#0B1120]">
+    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-slate-50">
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#FF6A00]/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/3" />
 
@@ -147,18 +147,18 @@ function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           <div className="max-w-2xl">
             <FadeIn>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1E293B] border border-slate-700 text-sm font-medium text-slate-300 mb-6 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-600 mb-6 shadow-sm">
                 <span className="flex h-2 w-2 rounded-full bg-[#FF6A00]"></span>
                 New: AI-Powered Store Builder 2.0
               </div>
             </FadeIn>
             <FadeIn delay={0.1}>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight mb-6">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-6">
                 Scale your branded merch <span className="text-[#FF6A00]">without the chaos.</span>
               </h1>
             </FadeIn>
             <FadeIn delay={0.2}>
-              <p className="text-lg md:text-xl text-slate-400 mb-8 leading-relaxed max-w-xl">
+              <p className="text-lg md:text-xl text-slate-600 mb-8 leading-relaxed max-w-xl">
                 The all-in-one platform for distributors and suppliers to launch stores, manage inventory, and automate fulfillment faster than ever before.
               </p>
             </FadeIn>
@@ -166,14 +166,14 @@ function Hero() {
               <button className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl text-base font-semibold transition-all shadow-lg shadow-[#FF6A00]/25 hover:shadow-xl hover:shadow-[#FF6A00]/40 flex items-center justify-center gap-2">
                 Book a Demo <ArrowRight className="w-5 h-5" />
               </button>
-              <button className="bg-[#1E293B] hover:bg-[#334155] text-white border border-slate-700 px-8 py-4 rounded-xl text-base font-semibold transition-all flex items-center justify-center gap-2 shadow-sm">
+              <button className="bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 px-8 py-4 rounded-xl text-base font-semibold transition-all flex items-center justify-center gap-2 shadow-sm">
                 See How It Works
               </button>
             </FadeIn>
-            <FadeIn delay={0.4} className="mt-10 flex items-center gap-4 text-sm text-slate-400 font-medium">
+            <FadeIn delay={0.4} className="mt-10 flex items-center gap-4 text-sm text-slate-500 font-medium">
               <div className="flex -space-x-2">
                 {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="w-8 h-8 rounded-full border-2 border-[#0B1120] bg-slate-800 flex items-center justify-center overflow-hidden">
+                  <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center overflow-hidden">
                     <img src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="user" className="w-full h-full object-cover" />
                   </div>
                 ))}
@@ -189,15 +189,15 @@ function Hero() {
                 initial={{ opacity: 0, x: 20, rotateY: -10 }}
                 animate={{ opacity: 1, x: 0, rotateY: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="relative z-20 rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-slate-700/50 bg-[#0F172A]"
+                className="relative z-20 rounded-2xl overflow-hidden shadow-2xl shadow-slate-200 border border-slate-200 bg-white"
               >
-                <div className="h-10 bg-[#1E293B] border-b border-slate-700 flex items-center px-4 gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                  <div className="ml-4 bg-[#0F172A] px-24 py-1.5 rounded-md text-xs text-slate-500 border border-slate-700/50 shadow-sm hidden sm:block">addupcommerce.app/dashboard</div>
+                <div className="h-10 bg-slate-50 border-b border-slate-200 flex items-center px-4 gap-2">
+                  <div className="w-3 h-3 rounded-full bg-red-400"></div>
+                  <div className="w-3 h-3 rounded-full bg-amber-400"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-400"></div>
+                  <div className="ml-4 bg-white px-24 py-1.5 rounded-md text-xs text-slate-400 border border-slate-200 shadow-sm hidden sm:block">addupcommerce.app/dashboard</div>
                 </div>
-                <img src={IMG_HERO} alt="Platform Dashboard" className="w-full h-auto object-cover opacity-90" />
+                <img src={IMG_HERO} alt="Platform Dashboard" className="w-full h-auto object-cover" />
               </motion.div>
 
               {/* Floating Element 1 */}
@@ -205,14 +205,14 @@ function Hero() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 }}
-                className="absolute -bottom-10 -left-10 z-30 bg-[#1E293B] p-4 rounded-xl shadow-xl border border-slate-700 flex items-center gap-4"
+                className="absolute -bottom-10 -left-10 z-30 bg-white p-4 rounded-xl shadow-xl border border-slate-100 flex items-center gap-4"
               >
                 <div className="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
                   <TrendingUp className="w-6 h-6 text-green-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">+24% Sales Growth</p>
-                  <p className="text-xs text-slate-400">This month vs last</p>
+                  <p className="text-sm font-semibold text-slate-900">+24% Sales Growth</p>
+                  <p className="text-xs text-slate-500">This month vs last</p>
                 </div>
               </motion.div>
 
@@ -221,16 +221,16 @@ function Hero() {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
-                className="absolute -top-8 -right-8 z-30 bg-[#1E293B] p-3 rounded-xl shadow-xl border border-slate-700"
+                className="absolute -top-8 -right-8 z-30 bg-white p-3 rounded-xl shadow-xl border border-slate-100"
               >
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-[#FF6A00]/20 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-[#FF6A00]/10 flex items-center justify-center">
                     <CheckCircle2 className="w-4 h-4 text-[#FF6A00]" />
                   </div>
-                  <span className="text-sm font-semibold text-white">Order Fulfilled</span>
+                  <span className="text-sm font-semibold text-slate-900">Order Fulfilled</span>
                 </div>
-                <div className="h-2 w-24 bg-slate-700 rounded-full mb-1"></div>
-                <div className="h-2 w-16 bg-slate-700 rounded-full"></div>
+                <div className="h-2 w-24 bg-slate-100 rounded-full mb-1"></div>
+                <div className="h-2 w-16 bg-slate-100 rounded-full"></div>
               </motion.div>
             </div>
           </FadeIn>
@@ -242,7 +242,7 @@ function Hero() {
 
 function Problem() {
   return (
-    <section className="py-32 bg-[#0B1120] relative overflow-hidden">
+    <section className="py-32 bg-slate-50 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none opacity-20">
         <svg className="w-full h-full" fill="none" viewBox="0 0 1200 800" preserveAspectRatio="none">
            <path d="M 300 0 C 300 200, 100 300, 100 500 C 100 700, 400 600, 600 800" stroke="url(#flowGradient)" strokeWidth="2" strokeDasharray="6 6" />
@@ -260,12 +260,12 @@ function Problem() {
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-20">
           <FadeIn>
-            <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
               Selling branded merchandise is harder than it should be.
             </h2>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <p className="text-xl text-slate-400">
+            <p className="text-xl text-slate-600">
               You're juggling disconnected systems, manual data entry, and endless email chains. It's cutting into your margins and slowing down your growth.
             </p>
           </FadeIn>
@@ -275,24 +275,24 @@ function Problem() {
            
            {/* Problem 1: Inventory Nightmares */}
            <FadeIn delay={0.2} className="lg:col-span-7 h-full">
-             <div className="relative p-8 md:p-10 rounded-3xl bg-[#0F172A] border border-slate-800 shadow-2xl overflow-hidden group h-full flex flex-col hover:border-[#FF6A00]/30 transition-colors duration-500">
+             <div className="relative p-8 md:p-10 rounded-3xl bg-white/40 backdrop-blur-md border border-white/20 shadow-xl overflow-hidden group h-full flex flex-col hover:border-[#FF6A00]/30 transition-colors duration-500">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/5 rounded-full blur-[80px] group-hover:bg-red-500/10 transition-colors duration-500" />
                 
                 <div className="relative z-10 mb-10">
                   <div className="flex items-center gap-3 mb-4">
-                     <div className="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(239,68,68,0.1)]">
+                     <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center shadow-sm">
                        <Box className="w-6 h-6 text-red-500" />
                      </div>
-                     <h3 className="text-2xl font-bold text-white tracking-tight">Inventory Nightmares</h3>
+                     <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Inventory Nightmares</h3>
                   </div>
-                  <p className="text-slate-400 text-base max-w-sm leading-relaxed">Managing stock across multiple suppliers and warehouses leads to stockouts and frustrated customers.</p>
+                  <p className="text-slate-600 text-base max-w-sm leading-relaxed">Managing stock across multiple suppliers and warehouses leads to stockouts and frustrated customers.</p>
                 </div>
 
-                <div className="relative h-56 w-full border-b border-l border-slate-700/50 flex items-end pb-4 pl-4 mt-auto">
-                   <div className="absolute inset-0 flex flex-col justify-between pt-4 pb-4 px-4 opacity-20 pointer-events-none">
-                      <div className="border-t border-slate-600 w-full" />
-                      <div className="border-t border-slate-600 w-full" />
-                      <div className="border-t border-slate-600 w-full" />
+                <div className="relative h-56 w-full border-b border-l border-slate-200 flex items-end pb-4 pl-4 mt-auto">
+                   <div className="absolute inset-0 flex flex-col justify-between pt-4 pb-4 px-4 opacity-10 pointer-events-none">
+                      <div className="border-t border-slate-400 w-full" />
+                      <div className="border-t border-slate-400 w-full" />
+                      <div className="border-t border-slate-400 w-full" />
                    </div>
                    
                    {/* Animated SVG Line Chart */}
@@ -324,12 +324,12 @@ function Problem() {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ delay: 1.5, duration: 0.4 }}
-                      className="absolute left-[65%] top-[55%] bg-red-500/20 border border-red-500/40 text-red-400 px-3 py-1.5 rounded-lg text-xs font-bold backdrop-blur-md flex items-center gap-1.5 shadow-[0_0_20px_rgba(239,68,68,0.3)]"
+                      className="absolute left-[65%] top-[55%] bg-white border border-red-100 text-red-500 px-3 py-1.5 rounded-lg text-xs font-bold backdrop-blur-md flex items-center gap-1.5 shadow-lg"
                    >
                       <AlertCircle className="w-3.5 h-3.5" />
                       Out of Stock
-                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-[#0F172A] animate-ping" />
-                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-[#0F172A]" />
+                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white animate-ping" />
+                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white" />
                    </motion.div>
                 </div>
              </div>
@@ -337,55 +337,55 @@ function Problem() {
 
            {/* Problem 2: Disconnected Tools */}
            <FadeIn delay={0.3} className="lg:col-span-5 h-full">
-             <div className="relative p-8 md:p-10 rounded-3xl bg-[#0F172A] border border-slate-800 shadow-2xl overflow-hidden group h-full flex flex-col hover:border-[#FF6A00]/30 transition-colors duration-500">
+             <div className="relative p-8 md:p-10 rounded-3xl bg-white/40 backdrop-blur-md border border-white/20 shadow-xl overflow-hidden group h-full flex flex-col hover:border-[#FF6A00]/30 transition-colors duration-500">
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-500/5 rounded-full blur-[80px] group-hover:bg-amber-500/10 transition-colors duration-500" />
                 
                 <div className="relative z-10 mb-10">
                   <div className="flex items-center gap-3 mb-4">
-                     <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(245,158,11,0.1)]">
+                     <div className="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center shadow-sm">
                        <Puzzle className="w-6 h-6 text-amber-500" />
                      </div>
-                     <h3 className="text-2xl font-bold text-white tracking-tight">Disconnected Tools</h3>
+                     <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Disconnected Tools</h3>
                   </div>
-                  <p className="text-slate-400 text-base leading-relaxed">Your CRM doesn't talk to your storefront, and your storefront doesn't talk to fulfillment.</p>
+                  <p className="text-slate-600 text-base leading-relaxed">Your CRM doesn't talk to your storefront, and your storefront doesn't talk to fulfillment.</p>
                 </div>
 
                 <div className="relative flex-grow flex items-center justify-center mt-auto min-h-[160px]">
                    <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet">
                        {/* Connection CRM to Store */}
                        <path d="M 90 60 L 150 90" stroke="#FF6A00" strokeWidth="2" strokeDasharray="4 4" className="opacity-40" />
-                       <circle cx="120" cy="75" r="10" fill="#0F172A" stroke="#FF6A00" strokeWidth="2" />
+                       <circle cx="120" cy="75" r="10" fill="white" stroke="#FF6A00" strokeWidth="2" />
                        <path d="M 116 71 L 124 79 M 124 71 L 116 79" stroke="#FF6A00" strokeWidth="2" />
 
                        {/* Connection Store to Warehouse */}
                        <path d="M 150 110 L 210 140" stroke="#FF6A00" strokeWidth="2" strokeDasharray="4 4" className="opacity-40" />
-                       <circle cx="180" cy="125" r="10" fill="#0F172A" stroke="#FF6A00" strokeWidth="2" />
+                       <circle cx="180" cy="125" r="10" fill="white" stroke="#FF6A00" strokeWidth="2" />
                        <path d="M 176 121 L 184 129 M 184 121 L 176 129" stroke="#FF6A00" strokeWidth="2" />
                    </svg>
                    
                    <div className="absolute inset-0 flex items-center justify-center">
                       <motion.div 
-                         className="absolute z-20 bg-[#1E293B] border border-slate-700 rounded-xl p-3 shadow-xl flex flex-col items-center gap-1.5 w-24"
+                         className="absolute z-20 bg-white border border-slate-200 rounded-xl p-3 shadow-lg flex flex-col items-center gap-1.5 w-24"
                          animate={{ y: [0, -5, 0] }} transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
                       >
-                          <ShoppingCart className="w-6 h-6 text-teal-400" />
-                          <span className="text-[10px] font-bold text-slate-300">STORE</span>
+                          <ShoppingCart className="w-6 h-6 text-teal-600" />
+                          <span className="text-[10px] font-bold text-slate-500">STORE</span>
                       </motion.div>
 
                       <motion.div 
-                         className="absolute left-[10%] top-[15%] z-10 bg-[#1E293B] border border-slate-700 rounded-xl p-3 shadow-xl flex flex-col items-center gap-1.5 w-24"
+                         className="absolute left-[10%] top-[15%] z-10 bg-white border border-slate-200 rounded-xl p-3 shadow-lg flex flex-col items-center gap-1.5 w-24"
                          animate={{ x: [-8, 0, -8], y: [-3, 3, -3] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
                       >
-                          <Users className="w-6 h-6 text-blue-400" />
-                          <span className="text-[10px] font-bold text-slate-300">CRM</span>
+                          <Users className="w-6 h-6 text-blue-600" />
+                          <span className="text-[10px] font-bold text-slate-500">CRM</span>
                       </motion.div>
 
                       <motion.div 
-                         className="absolute right-[10%] bottom-[15%] z-10 bg-[#1E293B] border border-slate-700 rounded-xl p-3 shadow-xl flex flex-col items-center gap-1.5 w-24"
+                         className="absolute right-[10%] bottom-[15%] z-10 bg-white border border-slate-200 rounded-xl p-3 shadow-lg flex flex-col items-center gap-1.5 w-24"
                          animate={{ x: [8, 0, 8], y: [3, -3, 3] }} transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                       >
-                          <Package className="w-6 h-6 text-purple-400" />
-                          <span className="text-[10px] font-bold text-slate-300">WAREHOUSE</span>
+                          <Package className="w-6 h-6 text-purple-600" />
+                          <span className="text-[10px] font-bold text-slate-500">WAREHOUSE</span>
                       </motion.div>
                    </div>
                 </div>
@@ -394,30 +394,30 @@ function Problem() {
 
            {/* Problem 3: Manual Bottlenecks */}
            <FadeIn delay={0.4} className="lg:col-span-12">
-             <div className="relative p-8 md:p-12 rounded-3xl bg-[#0F172A] border border-slate-800 shadow-2xl overflow-hidden group hover:border-[#FF6A00]/30 transition-colors duration-500 mt-2">
+             <div className="relative p-8 md:p-12 rounded-3xl bg-white/40 backdrop-blur-md border border-white/20 shadow-xl overflow-hidden group hover:border-[#FF6A00]/30 transition-colors duration-500 mt-2">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-blue-500/5 rounded-full blur-[120px] group-hover:bg-blue-500/10 transition-colors duration-500" />
                 
                 <div className="grid lg:grid-cols-2 gap-12 items-center relative z-10">
                   <div>
                      <div className="flex items-center gap-3 mb-6">
-                       <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.1)]">
+                       <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shadow-sm">
                          <Settings className="w-6 h-6 text-blue-500" />
                        </div>
-                       <h3 className="text-2xl font-bold text-white tracking-tight">Manual Bottlenecks</h3>
+                       <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Manual Bottlenecks</h3>
                      </div>
-                     <p className="text-slate-400 text-lg mb-8 max-w-md leading-relaxed">
+                     <p className="text-slate-600 text-lg mb-8 max-w-md leading-relaxed">
                        Spending hours creating POs, matching invoices, and answering 'where is my order' emails. Endless repetitive tasks drain your team's energy.
                      </p>
                      
-                     <div className="flex items-center gap-3 text-sm font-semibold text-slate-300 bg-[#1E293B]/50 px-4 py-3 rounded-xl border border-slate-700/50 w-fit">
+                     <div className="flex items-center gap-3 text-sm font-semibold text-slate-600 bg-white px-4 py-3 rounded-xl border border-slate-200 w-fit">
                         <div className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse shadow-[0_0_10px_rgba(245,158,11,0.5)]" />
                         24 Pending Tasks Require Attention
                      </div>
                   </div>
 
-                  <div className="relative h-80 overflow-hidden rounded-2xl border border-slate-700/50 bg-[#0B1120] p-4 flex flex-col shadow-inner">
-                      <div className="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-[#0B1120] to-transparent z-10 pointer-events-none" />
-                      <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-[#0B1120] to-transparent z-10 pointer-events-none" />
+                  <div className="relative h-80 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 flex flex-col shadow-inner">
+                      <div className="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-white to-transparent z-10 pointer-events-none" />
+                      <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-white to-transparent z-10 pointer-events-none" />
 
                       <motion.div 
                          animate={{ y: [0, -420] }} 
@@ -425,29 +425,29 @@ function Problem() {
                          className="flex flex-col gap-3 py-4"
                       >
                          {[
-                           { title: "Generate PO #4092", desc: "Awaiting supplier sync", icon: FileText, color: "text-slate-400", bg: "bg-slate-500/10 border border-slate-500/20" },
-                           { title: "Match Invoice INV-88", desc: "Manual review required", icon: FileText, color: "text-amber-400", bg: "bg-amber-500/10 border border-amber-500/20" },
-                           { title: "Reply: 'Where is my order?'", desc: "Customer inquiry", icon: Mail, color: "text-red-400", bg: "bg-red-500/10 border border-red-500/20" },
-                           { title: "Update tracking #", desc: "From ShipStation", icon: Truck, color: "text-blue-400", bg: "bg-blue-500/10 border border-blue-500/20" },
-                           { title: "Sync Inventory", desc: "5 items low stock", icon: RefreshCw, color: "text-teal-400", bg: "bg-teal-500/10 border border-teal-500/20" },
+                           { title: "Generate PO #4092", desc: "Awaiting supplier sync", icon: FileText, color: "text-slate-400", bg: "bg-slate-100 border border-slate-200" },
+                           { title: "Match Invoice INV-88", desc: "Manual review required", icon: FileText, color: "text-amber-500", bg: "bg-amber-50 border border-amber-100" },
+                           { title: "Reply: 'Where is my order?'", desc: "Customer inquiry", icon: Mail, color: "text-red-500", bg: "bg-red-50 border border-red-100" },
+                           { title: "Update tracking #", desc: "From ShipStation", icon: Truck, color: "text-blue-500", bg: "bg-blue-50 border border-blue-100" },
+                           { title: "Sync Inventory", desc: "5 items low stock", icon: RefreshCw, color: "text-teal-500", bg: "bg-teal-50 border border-teal-100" },
                            // Duplicates to create seamless loop
-                           { title: "Generate PO #4092", desc: "Awaiting supplier sync", icon: FileText, color: "text-slate-400", bg: "bg-slate-500/10 border border-slate-500/20" },
-                           { title: "Match Invoice INV-88", desc: "Manual review required", icon: FileText, color: "text-amber-400", bg: "bg-amber-500/10 border border-amber-500/20" },
-                           { title: "Reply: 'Where is my order?'", desc: "Customer inquiry", icon: Mail, color: "text-red-400", bg: "bg-red-500/10 border border-red-500/20" },
-                           { title: "Update tracking #", desc: "From ShipStation", icon: Truck, color: "text-blue-400", bg: "bg-blue-500/10 border border-blue-500/20" },
-                           { title: "Sync Inventory", desc: "5 items low stock", icon: RefreshCw, color: "text-teal-400", bg: "bg-teal-500/10 border border-teal-500/20" },
-                         ].map((task, i) => (
-                            <div key={i} className="flex items-center justify-between bg-[#1E293B]/60 backdrop-blur-sm p-4 rounded-xl border border-slate-700/50 hover:bg-[#1E293B] transition-colors shadow-sm">
+                           { title: "Generate PO #4092", desc: "Awaiting supplier sync", icon: FileText, color: "text-slate-400", bg: "bg-slate-100 border border-slate-200" },
+                           { title: "Match Invoice INV-88", desc: "Manual review required", icon: FileText, color: "text-amber-500", bg: "bg-amber-50 border border-amber-100" },
+                           { title: "Reply: 'Where is my order?'", desc: "Customer inquiry", icon: Mail, color: "text-red-500", bg: "bg-red-50 border border-red-100" },
+                           { title: "Update tracking #", desc: "From ShipStation", icon: Truck, color: "text-blue-500", bg: "bg-blue-50 border border-blue-100" },
+                           { title: "Sync Inventory", desc: "5 items low stock", icon: RefreshCw, color: "text-teal-500", bg: "bg-teal-50 border border-teal-100" },
+                          ].map((task, i) => (
+                            <div key={i} className="flex items-center justify-between bg-white backdrop-blur-sm p-4 rounded-xl border border-slate-100 hover:bg-slate-50 transition-colors shadow-sm">
                                <div className="flex items-center gap-4">
                                   <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center", task.bg)}>
                                      <task.icon className={cn("w-5 h-5", task.color)} />
                                   </div>
                                   <div>
-                                    <h4 className="text-sm font-bold text-slate-200">{task.title}</h4>
+                                    <h4 className="text-sm font-bold text-slate-900">{task.title}</h4>
                                     <p className="text-xs text-slate-500 mt-0.5">{task.desc}</p>
                                   </div>
                                </div>
-                               <Loader2 className="w-5 h-5 text-slate-600 animate-spin" />
+                               <Loader2 className="w-5 h-5 text-slate-400 animate-spin" />
                             </div>
                          ))}
                       </motion.div>
@@ -464,7 +464,7 @@ function Problem() {
 
 function Solution() {
   return (
-    <section className="py-24 bg-[#0F172A] relative overflow-hidden">
+    <section className="py-24 bg-slate-50 relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#FF6A00]/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2" />
@@ -475,53 +475,53 @@ function Solution() {
             <span className="text-[#FF6A00] font-semibold tracking-wider uppercase text-sm mb-4 block">The Solution</span>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">
+            <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
               That's where AddupCommerce comes in.
             </h2>
           </FadeIn>
           <FadeIn delay={0.2}>
-            <p className="text-lg text-slate-300">
+            <p className="text-lg text-slate-600">
               One unified platform to connect your entire supply chain, from creating stunning pop-up stores to automated order routing and fulfillment.
             </p>
           </FadeIn>
         </div>
 
         <FadeIn delay={0.3} className="relative mx-auto max-w-5xl">
-          <div className="relative rounded-2xl overflow-hidden border border-slate-700/50 shadow-2xl shadow-black/50 bg-[#1E293B]">
-            <img src={IMG_DASHBOARD_2} alt="AddupCommerce Dashboard" className="w-full h-auto opacity-90 mix-blend-screen" />
+          <div className="relative rounded-2xl overflow-hidden border border-slate-200 shadow-2xl shadow-slate-200 bg-white">
+            <img src={IMG_DASHBOARD_2} alt="AddupCommerce Dashboard" className="w-full h-auto" />
             {/* Overlay UI elements to make it look like our app */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-transparent opacity-80" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-50/50 via-transparent to-transparent opacity-80" />
           </div>
 
           {/* Feature pointers around the image */}
           <div className="hidden lg:block">
-            <div className="absolute -left-12 top-1/4 bg-[#1E293B] border border-slate-700 p-4 rounded-xl shadow-xl flex items-center gap-4 w-64">
-              <div className="w-10 h-10 rounded-lg bg-[#FF6A00]/20 flex items-center justify-center shrink-0">
+            <div className="absolute -left-12 top-1/4 bg-white/60 backdrop-blur-md border border-white/20 p-4 rounded-xl shadow-xl flex items-center gap-4 w-64">
+              <div className="w-10 h-10 rounded-lg bg-[#FF6A00]/10 flex items-center justify-center shrink-0">
                 <LayoutDashboard className="w-5 h-5 text-[#FF6A00]" />
               </div>
               <div>
-                <h4 className="text-white font-medium text-sm">Store Builder</h4>
-                <p className="text-slate-400 text-xs mt-1">Launch in minutes</p>
+                <h4 className="text-slate-900 font-medium text-sm">Store Builder</h4>
+                <p className="text-slate-500 text-xs mt-1">Launch in minutes</p>
               </div>
             </div>
 
-            <div className="absolute -right-12 top-1/3 bg-[#1E293B] border border-slate-700 p-4 rounded-xl shadow-xl flex items-center gap-4 w-64">
-              <div className="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center shrink-0">
-                <Box className="w-5 h-5 text-blue-400" />
+            <div className="absolute -right-12 top-1/3 bg-white/60 backdrop-blur-md border border-white/20 p-4 rounded-xl shadow-xl flex items-center gap-4 w-64">
+              <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
+                <Box className="w-5 h-5 text-blue-600" />
               </div>
               <div>
-                <h4 className="text-white font-medium text-sm">Live Inventory</h4>
-                <p className="text-slate-400 text-xs mt-1">Sync with top suppliers</p>
+                <h4 className="text-slate-900 font-medium text-sm">Live Inventory</h4>
+                <p className="text-slate-500 text-xs mt-1">Sync with top suppliers</p>
               </div>
             </div>
 
-            <div className="absolute -left-8 bottom-1/4 bg-[#1E293B] border border-slate-700 p-4 rounded-xl shadow-xl flex items-center gap-4 w-64">
-              <div className="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center shrink-0">
-                <CreditCard className="w-5 h-5 text-green-400" />
+            <div className="absolute -left-8 bottom-1/4 bg-white/60 backdrop-blur-md border border-white/20 p-4 rounded-xl shadow-xl flex items-center gap-4 w-64">
+              <div className="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center shrink-0">
+                <CreditCard className="w-5 h-5 text-green-600" />
               </div>
               <div>
-                <h4 className="text-white font-medium text-sm">Unified Billing</h4>
-                <p className="text-slate-400 text-xs mt-1">Automated invoicing</p>
+                <h4 className="text-slate-900 font-medium text-sm">Unified Billing</h4>
+                <p className="text-slate-500 text-xs mt-1">Automated invoicing</p>
               </div>
             </div>
           </div>
@@ -533,14 +533,14 @@ function Solution() {
 
 function StoreVisual() {
   return (
-    <div className="relative h-40 w-full rounded-xl bg-[#0F172A] border border-slate-700/50 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-4 flex flex-col gap-3">
-      <div className="flex items-center justify-between border-b border-slate-700/50 pb-2">
+    <div className="relative h-40 w-full rounded-xl bg-slate-50 border border-slate-200 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-4 flex flex-col gap-3">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
          <div className="flex gap-1.5">
-           <div className="w-2.5 h-2.5 rounded-full bg-red-500/50" />
-           <div className="w-2.5 h-2.5 rounded-full bg-amber-500/50" />
-           <div className="w-2.5 h-2.5 rounded-full bg-green-500/50" />
+           <div className="w-2.5 h-2.5 rounded-full bg-red-400" />
+           <div className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+           <div className="w-2.5 h-2.5 rounded-full bg-green-400" />
          </div>
-         <div className="flex items-center gap-1.5 bg-green-500/10 px-2 py-0.5 rounded text-[9px] font-bold text-green-400">
+         <div className="flex items-center gap-1.5 bg-green-50 px-2 py-0.5 rounded text-[9px] font-bold text-green-600 border border-green-100">
             <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
             LIVE
          </div>
@@ -553,15 +553,15 @@ function StoreVisual() {
          {[1, 2].map(i => (
            <motion.div 
              key={i}
-             initial={{ opacity: 0.5 }}
+             initial={{ opacity: 0.8 }}
              whileHover={{ opacity: 1 }}
-             className="bg-[#1E293B] rounded-lg border border-slate-700/50 p-2.5 flex flex-col gap-2"
+             className="bg-white rounded-lg border border-slate-200 p-2.5 flex flex-col gap-2 shadow-sm"
            >
-              <div className="w-full h-10 bg-[#0F172A] rounded-md flex items-center justify-center">
-                 <ShoppingCart className="w-3.5 h-3.5 text-slate-500" />
+              <div className="w-full h-10 bg-slate-50 rounded-md flex items-center justify-center">
+                 <ShoppingCart className="w-3.5 h-3.5 text-slate-400" />
               </div>
-              <div className="w-3/4 h-1.5 bg-slate-500 rounded-full" />
-              <div className="w-1/2 h-1.5 bg-slate-600 rounded-full" />
+              <div className="w-3/4 h-1.5 bg-slate-200 rounded-full" />
+              <div className="w-1/2 h-1.5 bg-slate-100 rounded-full" />
            </motion.div>
          ))}
       </motion.div>
@@ -571,7 +571,7 @@ function StoreVisual() {
 
 function SupplierVisual() {
   return (
-    <div className="relative h-40 w-full rounded-xl bg-[#0F172A] border border-slate-700/50 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 flex items-center justify-center">
+    <div className="relative h-40 w-full rounded-xl bg-slate-50 border border-slate-200 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 flex items-center justify-center">
       <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 200 120">
          <path d="M 100 60 L 40 30" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="3 3" className="opacity-30 group-hover:opacity-60 transition-opacity" />
          <path d="M 100 60 L 40 90" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="3 3" className="opacity-30 group-hover:opacity-60 transition-opacity" />
@@ -584,29 +584,29 @@ function SupplierVisual() {
          <motion.circle r="2" fill="#FF6A00" initial={{ cx: 100, cy: 60 }} animate={{ cx: 160, cy: 90 }} transition={{ duration: 2.2, repeat: Infinity, ease: "linear" }} />
       </svg>
       
-      <div className="absolute left-[15%] top-[20%] w-7 h-7 rounded-lg bg-blue-500/20 border border-blue-500/40 flex items-center justify-center z-10"><Box className="w-3.5 h-3.5 text-blue-400" /></div>
-      <div className="absolute left-[15%] bottom-[20%] w-7 h-7 rounded-lg bg-blue-500/20 border border-blue-500/40 flex items-center justify-center z-10"><Package className="w-3.5 h-3.5 text-blue-400" /></div>
+      <div className="absolute left-[15%] top-[20%] w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center z-10"><Box className="w-3.5 h-3.5 text-blue-500" /></div>
+      <div className="absolute left-[15%] bottom-[20%] w-7 h-7 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center z-10"><Package className="w-3.5 h-3.5 text-blue-500" /></div>
       
       <motion.div 
-         className="w-12 h-12 rounded-xl bg-[#1E293B] border border-slate-600 shadow-[0_0_20px_rgba(255,106,0,0.2)] flex items-center justify-center z-20 group-hover:scale-110 transition-transform duration-500 group-hover:border-[#FF6A00]/50"
+         className="w-12 h-12 rounded-xl bg-white border border-slate-200 shadow-md flex items-center justify-center z-20 group-hover:scale-110 transition-transform duration-500 group-hover:border-[#FF6A00]/50"
       >
-        <span className="font-extrabold text-white text-sm">AC</span>
+        <span className="font-extrabold text-slate-900 text-sm">AC</span>
       </motion.div>
 
-      <div className="absolute right-[15%] top-[20%] w-7 h-7 rounded-lg bg-[#FF6A00]/20 border border-[#FF6A00]/40 flex items-center justify-center z-10"><Globe2 className="w-3.5 h-3.5 text-[#FF6A00]" /></div>
-      <div className="absolute right-[15%] bottom-[20%] w-7 h-7 rounded-lg bg-[#FF6A00]/20 border border-[#FF6A00]/40 flex items-center justify-center z-10"><ShoppingCart className="w-3.5 h-3.5 text-[#FF6A00]" /></div>
+      <div className="absolute right-[15%] top-[20%] w-7 h-7 rounded-lg bg-[#FF6A00]/10 border border-[#FF6A00]/20 flex items-center justify-center z-10"><Globe2 className="w-3.5 h-3.5 text-[#FF6A00]" /></div>
+      <div className="absolute right-[15%] bottom-[20%] w-7 h-7 rounded-lg bg-[#FF6A00]/10 border border-[#FF6A00]/20 flex items-center justify-center z-10"><ShoppingCart className="w-3.5 h-3.5 text-[#FF6A00]" /></div>
     </div>
   )
 }
 
 function AnalyticsVisual() {
   return (
-    <div className="relative h-40 w-full rounded-xl bg-[#0F172A] border border-slate-700/50 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-4 flex flex-col gap-4">
+    <div className="relative h-40 w-full rounded-xl bg-slate-50 border border-slate-200 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-4 flex flex-col gap-4">
       <div className="flex justify-between items-center z-10 relative">
          <div className="flex flex-col">
             <span className="text-[9px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Total Revenue</span>
-            <span className="text-base font-extrabold text-white flex items-center gap-1.5">
-               $124,500 <TrendingUp className="w-3.5 h-3.5 text-green-400" />
+            <span className="text-base font-extrabold text-slate-900 flex items-center gap-1.5">
+               $124,500 <TrendingUp className="w-3.5 h-3.5 text-green-500" />
             </span>
          </div>
          <div className="w-20 h-10 flex items-end gap-1.5">
@@ -621,12 +621,12 @@ function AnalyticsVisual() {
             ))}
          </div>
       </div>
-      <div className="relative flex-1 border-b border-l border-slate-700/50 pl-2 pb-2 mt-1 z-0">
+      <div className="relative flex-1 border-b border-l border-slate-200 pl-2 pb-2 mt-1 z-0">
          <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
             <motion.path
                d="M 0 80 Q 20 70 40 50 T 70 30 T 100 10"
                fill="none"
-               stroke="#3b82f6"
+               stroke="#2563eb"
                strokeWidth="3"
                strokeLinecap="round"
                initial={{ pathLength: 0 }}
@@ -654,26 +654,26 @@ function AnalyticsVisual() {
 
 function ComplianceVisual() {
   return (
-    <div className="relative h-40 w-full rounded-xl bg-[#0F172A] border border-slate-700/50 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-4 flex flex-col gap-4">
+    <div className="relative h-40 w-full rounded-xl bg-slate-50 border border-slate-200 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-4 flex flex-col gap-4">
       <div className="flex gap-4 items-center">
-         <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center relative">
-            <span className="font-extrabold text-indigo-400 text-xs">LOGO</span>
-            <motion.div initial={{ scale: 0 }} whileInView={{ scale: 1 }} transition={{ delay: 0.5 }} className="absolute -top-2 -right-2 bg-[#0F172A] rounded-full p-0.5">
-               <CheckCircle2 className="w-4 h-4 text-green-400" />
+         <div className="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center relative">
+            <span className="font-extrabold text-indigo-500 text-xs">LOGO</span>
+            <motion.div initial={{ scale: 0 }} whileInView={{ scale: 1 }} transition={{ delay: 0.5 }} className="absolute -top-2 -right-2 bg-white rounded-full p-0.5 shadow-sm">
+               <CheckCircle2 className="w-4 h-4 text-green-500" />
             </motion.div>
          </div>
          <div className="flex-1 flex flex-col gap-2">
-            <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Brand Colors Locked</div>
+            <div className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider">Brand Colors Locked</div>
             <div className="flex gap-2">
                {['#FF6A00', '#3b82f6', '#10b981', '#6366f1'].map((color, i) => (
-                  <div key={i} className="w-6 h-6 rounded-full border-2 border-[#1E293B] shadow-sm" style={{ backgroundColor: color }} />
+                  <div key={i} className="w-6 h-6 rounded-full border-2 border-white shadow-sm" style={{ backgroundColor: color }} />
                ))}
             </div>
          </div>
       </div>
-      <div className="bg-[#1E293B] rounded-xl p-3 flex items-center justify-between border border-slate-700/50 group-hover:border-green-500/30 transition-colors">
-         <span className="text-xs font-medium text-slate-300 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-green-400" /> Guidelines Enforced
+      <div className="bg-white rounded-xl p-3 flex items-center justify-between border border-slate-200 group-hover:border-green-500/30 transition-colors shadow-sm">
+         <span className="text-xs font-medium text-slate-600 flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-green-500" /> Guidelines Enforced
          </span>
          <div className="w-8 h-4 bg-green-500/20 rounded-full flex items-center px-1">
             <motion.div className="w-2.5 h-2.5 bg-green-400 rounded-full ml-auto" layoutId="compliance-toggle" />
@@ -685,13 +685,13 @@ function ComplianceVisual() {
 
 function AutomationVisual() {
   return (
-    <div className="relative h-40 w-full rounded-xl bg-[#0F172A] border border-slate-700/50 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-4 flex items-center justify-between">
+    <div className="relative h-40 w-full rounded-xl bg-slate-50 border border-slate-200 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-4 flex items-center justify-between">
        <div className="flex flex-col items-center gap-1.5 z-10">
-          <div className="w-10 h-10 rounded-full bg-blue-500/20 border border-blue-500/40 flex items-center justify-center shadow-lg"><ShoppingCart className="w-4 h-4 text-blue-400" /></div>
-          <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Order</span>
+          <div className="w-10 h-10 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center shadow-sm"><ShoppingCart className="w-4 h-4 text-blue-600" /></div>
+          <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Order</span>
        </div>
        
-       <div className="flex-1 relative h-0.5 bg-slate-700/50 mx-2 z-0">
+       <div className="flex-1 relative h-0.5 bg-slate-200 mx-2 z-0">
           <motion.div 
              className="absolute top-1/2 -translate-y-1/2 left-0 w-2 h-2 rounded-full bg-[#FF6A00] shadow-[0_0_10px_#FF6A00]"
              animate={{ left: ["0%", "100%"] }}
@@ -700,11 +700,11 @@ function AutomationVisual() {
        </div>
 
        <div className="flex flex-col items-center gap-1.5 z-10">
-          <div className="w-10 h-10 rounded-full bg-[#FF6A00]/20 border border-[#FF6A00]/40 flex items-center justify-center shadow-lg"><Zap className="w-4 h-4 text-[#FF6A00]" /></div>
-          <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Route</span>
+          <div className="w-10 h-10 rounded-full bg-[#FF6A00]/10 border border-[#FF6A00]/20 flex items-center justify-center shadow-sm"><Zap className="w-4 h-4 text-[#FF6A00]" /></div>
+          <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Route</span>
        </div>
 
-       <div className="flex-1 relative h-0.5 bg-slate-700/50 mx-2 z-0">
+       <div className="flex-1 relative h-0.5 bg-slate-200 mx-2 z-0">
           <motion.div 
              className="absolute top-1/2 -translate-y-1/2 left-0 w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_#4ade80]"
              animate={{ left: ["0%", "100%"] }}
@@ -713,8 +713,8 @@ function AutomationVisual() {
        </div>
 
        <div className="flex flex-col items-center gap-1.5 z-10">
-          <div className="w-10 h-10 rounded-full bg-green-500/20 border border-green-500/40 flex items-center justify-center shadow-lg"><Package className="w-4 h-4 text-green-400" /></div>
-          <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Fulfill</span>
+          <div className="w-10 h-10 rounded-full bg-green-50 border border-green-100 flex items-center justify-center shadow-sm"><Package className="w-4 h-4 text-green-600" /></div>
+          <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Fulfill</span>
        </div>
     </div>
   )
@@ -722,19 +722,20 @@ function AutomationVisual() {
 
 function PermissionsVisual() {
   return (
-    <div className="relative h-40 w-full rounded-xl bg-[#0F172A] border border-slate-700/50 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-3 flex flex-col justify-center gap-2">
+    <div className="relative h-40 w-full rounded-xl bg-slate-50 border border-slate-200 overflow-hidden group-hover:border-[#FF6A00]/30 transition-colors mt-6 p-3 flex flex-col justify-center gap-2">
        {[
-         { role: "Admin", access: "Full Access", color: "text-[#FF6A00]", bg: "bg-[#FF6A00]/20", dot: "bg-[#FF6A00]", track: "bg-[#FF6A00]/30" },
-         { role: "Manager", access: "Orders & Inventory", color: "text-blue-400", bg: "bg-blue-500/20", dot: "bg-blue-400", track: "bg-blue-500/30" },
-         { role: "Staff", access: "View Only", color: "text-slate-400", bg: "bg-slate-600/20", dot: "bg-slate-400", track: "bg-slate-600/30" }
-       ].map((item, i) => (
-         <div key={i} className="flex items-center justify-between bg-[#1E293B] rounded-lg p-2.5 border border-slate-700/50 group-hover:border-slate-600 transition-colors">
+        {
+          role: "Admin", access: "Full Access", color: "text-[#FF6A00]", bg: "bg-[#FF6A00]/10", dot: "bg-[#FF6A00]", track: "bg-[#FF6A00]/20" },
+          { role: "Manager", access: "Orders & Inventory", color: "text-blue-600", bg: "bg-blue-50", dot: "bg-blue-600", track: "bg-blue-100" },
+          { role: "Staff", access: "View Only", color: "text-slate-500", bg: "bg-slate-100", dot: "bg-slate-500", track: "bg-slate-200" }
+        ].map((item, i) => (
+          <div key={i} className="flex items-center justify-between bg-white rounded-lg p-2.5 border border-slate-200 group-hover:border-slate-300 transition-colors shadow-sm">
             <div className="flex items-center gap-3">
                <div className={cn("w-7 h-7 rounded-md flex items-center justify-center", item.bg)}>
                   <Users className={cn("w-3.5 h-3.5", item.color)} />
                </div>
                <div className="flex flex-col">
-                  <span className="text-[11px] font-bold text-white leading-none mb-1">{item.role}</span>
+                  <span className="text-[11px] font-bold text-slate-900 leading-none mb-1">{item.role}</span>
                   <span className="text-[9px] text-slate-500 leading-none">{item.access}</span>
                </div>
             </div>
@@ -786,12 +787,12 @@ function Features() {
   ];
 
   return (
-    <section className="py-32 bg-[#0B1120]">
+    <section className="py-32 bg-slate-50">
       <div className="container mx-auto px-6 md:px-12">
         <div className="mb-16 md:flex justify-between items-end">
           <div className="max-w-2xl">
             <FadeIn>
-              <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+              <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4 tracking-tight">
                 Everything you need to scale
               </h2>
             </FadeIn>
@@ -811,10 +812,10 @@ function Features() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, idx) => (
             <FadeIn key={idx} delay={0.1 + (idx * 0.05)} className="h-full">
-              <div className="bg-[#1E293B] p-8 rounded-3xl border border-slate-700/50 hover:border-[#FF6A00]/50 hover:shadow-2xl hover:shadow-[#FF6A00]/10 hover:-translate-y-1 transition-all duration-300 group h-full flex flex-col relative overflow-hidden">
+              <div className="bg-white/40 backdrop-blur-md p-8 rounded-3xl border border-white/20 hover:border-[#FF6A00]/30 hover:shadow-2xl hover:shadow-[#FF6A00]/5 transition-all duration-300 group h-full flex flex-col relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-[#FF6A00]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                <h3 className="text-xl font-bold text-white mb-3 relative z-10">{feature.title}</h3>
-                <p className="text-slate-400 leading-relaxed text-sm relative z-10 flex-grow">{feature.desc}</p>
+                <h3 className="text-xl font-bold text-slate-900 mb-3 relative z-10">{feature.title}</h3>
+                <p className="text-slate-600 leading-relaxed text-sm relative z-10 flex-grow">{feature.desc}</p>
                 
                 <div className="mt-2 relative z-10">
                   {feature.visual}
@@ -944,7 +945,7 @@ function UseCases() {
 
 function Differentiation() {
   return (
-    <section className="py-24 bg-[#0F172A] text-white">
+    <section className="py-24 bg-slate-50 text-slate-900">
       <div className="container mx-auto px-6 md:px-12">
         <div className="text-center mb-16">
           <FadeIn>
@@ -953,7 +954,7 @@ function Differentiation() {
             </h2>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
               We didn't just build another ecommerce platform. We built a system engineered for the complexities of promotional products.
             </p>
           </FadeIn>
@@ -975,10 +976,10 @@ function Differentiation() {
             }
           ].map((item, idx) => (
             <FadeIn key={idx} delay={0.2 + (idx * 0.1)} className="h-full">
-              <div className="bg-[#1E293B] border border-slate-700 p-8 rounded-2xl h-full relative overflow-hidden group hover:border-[#FF6A00]/50 transition-colors">
+              <div className="bg-white/40 backdrop-blur-md border border-white/20 p-8 rounded-2xl h-full relative overflow-hidden group hover:border-[#FF6A00]/5 transition-colors shadow-lg">
                 <div className="absolute top-0 left-0 w-1 h-full bg-[#FF6A00] transform -translate-x-full group-hover:translate-x-0 transition-transform" />
-                <h3 className="text-xl font-bold mb-4">{item.title}</h3>
-                <p className="text-slate-400 leading-relaxed">{item.desc}</p>
+                <h3 className="text-xl font-bold mb-4 text-slate-900">{item.title}</h3>
+                <p className="text-slate-600 leading-relaxed">{item.desc}</p>
               </div>
             </FadeIn>
           ))}
@@ -1041,8 +1042,8 @@ function Trust() {
           <FadeIn delay={0.3}>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
               {logos.map((logo, idx) => (
-                <div key={idx} className="bg-white h-24 rounded-xl border border-slate-200 flex items-center justify-center p-4 hover:shadow-md transition-shadow grayscale hover:grayscale-0 opacity-70 hover:opacity-100">
-                  <span className="font-bold text-xl text-slate-800 tracking-tighter">{logo}</span>
+                <div key={idx} className="bg-white/40 backdrop-blur-md h-24 rounded-xl border border-white/20 flex items-center justify-center p-4 hover:shadow-xl transition-all grayscale hover:grayscale-0 opacity-70 hover:opacity-100 group">
+                  <span className="font-bold text-xl text-slate-800 tracking-tighter group-hover:scale-110 transition-transform">{logo}</span>
                 </div>
               ))}
             </div>
@@ -1126,7 +1127,7 @@ function Integrations() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="absolute top-[20px] left-[20px] z-10 w-[240px]"
           >
-            <div className="bg-white/95 backdrop-blur-sm border border-slate-200 p-4 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <div className="bg-white/60 backdrop-blur-md border border-white/20 p-4 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-600 shadow-sm">
                   <Layers className="w-5 h-5" />
@@ -1157,7 +1158,7 @@ function Integrations() {
              transition={{ duration: 0.6, delay: 0.4 }}
              className="absolute bottom-[20px] left-[20px] z-10 w-[240px]"
           >
-            <div className="bg-white/95 backdrop-blur-sm border border-slate-200 p-6 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 min-h-[220px]">
+            <div className="bg-white/60 backdrop-blur-md border border-white/20 p-6 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 min-h-[220px]">
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shadow-sm">
                   <Puzzle className="w-5 h-5" />
@@ -1208,7 +1209,7 @@ function Integrations() {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="absolute top-1/2 -translate-y-1/2 right-[20px] z-10 w-[280px]"
           >
-            <div className="bg-white border border-slate-200 p-6 rounded-3xl shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+            <div className="bg-white/60 backdrop-blur-md border border-white/20 p-6 rounded-3xl shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF6A00]/5 rounded-full blur-2xl" />
               <div className="flex items-center gap-3 mb-6 relative z-10">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
@@ -1283,7 +1284,7 @@ function Resources() {
             { title: "Automating Your Fulfillment Workflow", type: "Webinar", color: "bg-purple-100 text-purple-700", img: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21wdXRlciUyMHdvcmt8ZW58MXx8fHwxNzc2NjY3NjY1fDA&ixlib=rb-4.1.0&q=80&w=600" }
           ].map((item, idx) => (
             <FadeIn key={idx} delay={0.2 + (idx * 0.1)}>
-              <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all group cursor-pointer h-full flex flex-col">
+              <div className="bg-white/40 backdrop-blur-md rounded-2xl border border-white/20 overflow-hidden hover:shadow-2xl transition-all group cursor-pointer h-full flex flex-col">
                 <div className="h-48 bg-slate-100 relative overflow-hidden shrink-0">
                   <img src={item.img} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={item.title} />
                 </div>
@@ -1314,23 +1315,23 @@ function Cta() {
     <section className="py-24 bg-white relative">
       <div className="container mx-auto px-6 md:px-12">
         <FadeIn>
-          <div className="bg-[#0F172A] rounded-3xl p-10 md:p-20 relative overflow-hidden text-center">
+          <div className="bg-slate-50 rounded-3xl p-10 md:p-20 relative overflow-hidden text-center border border-slate-200 shadow-xl">
             {/* Background pattern */}
-            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#FF6A00]/30 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(#0F172A 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#FF6A00]/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
 
             <div className="relative z-10 max-w-2xl mx-auto">
-              <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">
+              <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
                 Ready to transform your merch business?
               </h2>
-              <p className="text-xl text-slate-300 mb-10">
+              <p className="text-xl text-slate-600 mb-10">
                 Join thousands of businesses that trust AddupCommerce to power their stores, streamline their operations, and scale faster.
               </p>
               <div className="flex flex-col sm:flex-row justify-center gap-4">
                 <button className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-lg shadow-[#FF6A00]/25 hover:shadow-xl hover:shadow-[#FF6A00]/40">
                   Get a Personalized Demo
                 </button>
-                <button className="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl text-lg font-bold transition-all backdrop-blur-sm">
+                <button className="bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 px-8 py-4 rounded-xl text-lg font-bold transition-all shadow-sm">
                   Start Free Trial
                 </button>
               </div>
@@ -1344,27 +1345,27 @@ function Cta() {
 
 function Footer() {
   return (
-    <footer className="bg-[#0B1120] border-t border-slate-800 pt-20 pb-10">
+    <footer className="bg-slate-50 border-t border-slate-200 pt-20 pb-10">
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-16">
           <div className="col-span-2 lg:col-span-2">
             <div className="flex items-center gap-2 mb-6">
               <img src={LogoImage} alt="AddupCommerce Logo" className="w-8 h-8 object-contain" />
-              <span className="font-bold text-xl tracking-tight text-white">AddupCommerce</span>
+              <span className="font-bold text-xl tracking-tight text-slate-900">AddupCommerce</span>
             </div>
-            <p className="text-slate-400 max-w-sm mb-6">
+            <p className="text-slate-600 max-w-sm mb-6">
               The leading technology platform for the promotional products industry. Sell more, work less.
             </p>
             <div className="flex gap-4">
               {/* Social placeholders */}
-              <div className="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center text-slate-400 hover:bg-[#FF6A00] hover:text-white transition-colors cursor-pointer">In</div>
-              <div className="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center text-slate-400 hover:bg-[#FF6A00] hover:text-white transition-colors cursor-pointer">Tw</div>
-              <div className="w-10 h-10 rounded-full bg-[#1E293B] flex items-center justify-center text-slate-400 hover:bg-[#FF6A00] hover:text-white transition-colors cursor-pointer">Fb</div>
+              <div className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-[#FF6A00] hover:text-white transition-colors cursor-pointer shadow-sm">In</div>
+              <div className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-[#FF6A00] hover:text-white transition-colors cursor-pointer shadow-sm">Tw</div>
+              <div className="w-10 h-10 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400 hover:bg-[#FF6A00] hover:text-white transition-colors cursor-pointer shadow-sm">Fb</div>
             </div>
           </div>
 
           <div>
-            <h4 className="font-bold text-white mb-4">Platform</h4>
+            <h4 className="font-bold text-slate-900 mb-4">Platform</h4>
             <ul className="space-y-3">
               <li><a href="#" className="text-slate-400 hover:text-[#FF6A00] transition-colors">Store Builder</a></li>
               <li><a href="#" className="text-slate-400 hover:text-[#FF6A00] transition-colors">Order Management</a></li>
@@ -1375,7 +1376,7 @@ function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-white mb-4">Solutions</h4>
+            <h4 className="font-bold text-slate-900 mb-4">Solutions</h4>
             <ul className="space-y-3">
               <li><a href="#" className="text-slate-400 hover:text-[#FF6A00] transition-colors">For Distributors</a></li>
               <li><a href="#" className="text-slate-400 hover:text-[#FF6A00] transition-colors">For Suppliers</a></li>
@@ -1385,7 +1386,7 @@ function Footer() {
           </div>
 
           <div>
-            <h4 className="font-bold text-white mb-4">Company</h4>
+            <h4 className="font-bold text-slate-900 mb-4">Company</h4>
             <ul className="space-y-3">
               <li><a href="#" className="text-slate-400 hover:text-[#FF6A00] transition-colors">About Us</a></li>
               <li><a href="#" className="text-slate-400 hover:text-[#FF6A00] transition-colors">Careers</a></li>
@@ -1395,11 +1396,11 @@ function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="border-t border-slate-200 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-slate-500 text-sm">© 2026 AddupCommerce Inc. All rights reserved.</p>
           <div className="flex gap-6 text-sm">
-            <a href="#" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="text-slate-400 hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" className="text-slate-600 hover:text-[#FF6A00] transition-colors">Privacy Policy</a>
+            <a href="#" className="text-slate-600 hover:text-[#FF6A00] transition-colors">Terms of Service</a>
           </div>
         </div>
       </div>
