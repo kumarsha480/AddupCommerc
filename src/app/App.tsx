@@ -86,26 +86,26 @@ function Header() {
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <img src={LogoImage} alt="AddupCommerce Logo" className="w-8 h-8 object-contain" />
-          <span className="font-bold text-xl tracking-tight text-slate-900">AddupCommerce</span>
+          <span className={cn("font-bold text-xl tracking-tight", isScrolled ? "text-slate-900" : "text-white")}>AddupCommerce</span>
         </div>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
-          <a href="#platform" className="text-sm font-medium text-slate-600 hover:text-[#FF6A00] transition-colors">Platform</a>
-          <a href="#solutions" className="text-sm font-medium text-slate-600 hover:text-[#FF6A00] transition-colors">Solutions</a>
-          <a href="#customers" className="text-sm font-medium text-slate-600 hover:text-[#FF6A00] transition-colors">Customers</a>
-          <a href="#resources" className="text-sm font-medium text-slate-600 hover:text-[#FF6A00] transition-colors">Resources</a>
+          <a href="#platform" className={cn("text-sm font-medium hover:text-[#FF6A00] transition-colors", isScrolled ? "text-slate-600" : "text-slate-300")}>Platform</a>
+          <a href="#solutions" className={cn("text-sm font-medium hover:text-[#FF6A00] transition-colors", isScrolled ? "text-slate-600" : "text-slate-300")}>Solutions</a>
+          <a href="#customers" className={cn("text-sm font-medium hover:text-[#FF6A00] transition-colors", isScrolled ? "text-slate-600" : "text-slate-300")}>Customers</a>
+          <a href="#resources" className={cn("text-sm font-medium hover:text-[#FF6A00] transition-colors", isScrolled ? "text-slate-600" : "text-slate-300")}>Resources</a>
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <button className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Log In</button>
+          <button className={cn("text-sm font-medium transition-colors", isScrolled ? "text-slate-600 hover:text-slate-900" : "text-slate-300 hover:text-white")}>Log In</button>
           <button className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm shadow-[#FF6A00]/20 hover:shadow-md hover:shadow-[#FF6A00]/40 active:scale-95">
             Book Demo
           </button>
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden text-slate-900" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+        <button className={cn("md:hidden", isScrolled ? "text-slate-900" : "text-white")} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
           {mobileMenuOpen ? <X /> : <Menu />}
         </button>
       </div>
@@ -139,7 +139,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-slate-50">
+    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-[#0a0a0a]">
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#FF6A00]/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/3" />
 
@@ -147,18 +147,18 @@ function Hero() {
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           <div className="max-w-2xl">
             <FadeIn>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-600 mb-6 shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-slate-300 mb-6 shadow-sm">
                 <span className="flex h-2 w-2 rounded-full bg-[#FF6A00]"></span>
                 New: AI-Powered Store Builder 2.0
               </div>
             </FadeIn>
             <FadeIn delay={0.1}>
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-6">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight mb-6">
                 Scale your branded merch <span className="text-[#FF6A00]">without the chaos.</span>
               </h1>
             </FadeIn>
             <FadeIn delay={0.2}>
-              <p className="text-lg md:text-xl text-slate-600 mb-8 leading-relaxed max-w-xl">
+              <p className="text-lg md:text-xl text-slate-400 mb-8 leading-relaxed max-w-xl">
                 The all-in-one platform for distributors and suppliers to launch stores, manage inventory, and automate fulfillment faster than ever before.
               </p>
             </FadeIn>
@@ -166,14 +166,14 @@ function Hero() {
               <button className="bg-[#FF6A00] hover:bg-[#e65f00] text-white px-8 py-4 rounded-xl text-base font-semibold transition-all shadow-lg shadow-[#FF6A00]/25 hover:shadow-xl hover:shadow-[#FF6A00]/40 flex items-center justify-center gap-2">
                 Book a Demo <ArrowRight className="w-5 h-5" />
               </button>
-              <button className="bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 px-8 py-4 rounded-xl text-base font-semibold transition-all flex items-center justify-center gap-2 shadow-sm">
+              <button className="bg-white/5 hover:bg-white/10 text-white border border-white/10 px-8 py-4 rounded-xl text-base font-semibold transition-all flex items-center justify-center gap-2 shadow-sm">
                 See How It Works
               </button>
             </FadeIn>
-            <FadeIn delay={0.4} className="mt-10 flex items-center gap-4 text-sm text-slate-500 font-medium">
+            <FadeIn delay={0.4} className="mt-10 flex items-center gap-4 text-sm text-slate-400 font-medium">
               <div className="flex -space-x-2">
                 {[1, 2, 3, 4].map(i => (
-                  <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center overflow-hidden">
+                  <div key={i} className="w-8 h-8 rounded-full border-2 border-[#0a0a0a] bg-slate-800 flex items-center justify-center overflow-hidden">
                     <img src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="user" className="w-full h-full object-cover" />
                   </div>
                 ))}
@@ -189,13 +189,13 @@ function Hero() {
                 initial={{ opacity: 0, x: 20, rotateY: -10 }}
                 animate={{ opacity: 1, x: 0, rotateY: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="relative z-20 rounded-2xl overflow-hidden shadow-2xl shadow-slate-200 border border-slate-200 bg-white"
+                className="relative z-20 rounded-2xl overflow-hidden shadow-2xl shadow-black/50 border border-white/10 bg-slate-900"
               >
-                <div className="h-10 bg-slate-50 border-b border-slate-200 flex items-center px-4 gap-2">
+                <div className="h-10 bg-slate-900 border-b border-white/10 flex items-center px-4 gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-400"></div>
                   <div className="w-3 h-3 rounded-full bg-amber-400"></div>
                   <div className="w-3 h-3 rounded-full bg-green-400"></div>
-                  <div className="ml-4 bg-white px-24 py-1.5 rounded-md text-xs text-slate-400 border border-slate-200 shadow-sm hidden sm:block">addupcommerce.app/dashboard</div>
+                  <div className="ml-4 bg-slate-800 px-24 py-1.5 rounded-md text-xs text-slate-400 border border-white/5 shadow-sm hidden sm:block">addupcommerce.app/dashboard</div>
                 </div>
                 <img src={IMG_HERO} alt="Platform Dashboard" className="w-full h-auto object-cover" />
               </motion.div>
@@ -205,14 +205,14 @@ function Hero() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 }}
-                className="absolute -bottom-10 -left-10 z-30 bg-white p-4 rounded-xl shadow-xl border border-slate-100 flex items-center gap-4"
+                className="absolute -bottom-10 -left-10 z-30 bg-slate-900/80 backdrop-blur-md p-4 rounded-xl shadow-2xl border border-white/10 flex items-center gap-4"
               >
                 <div className="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
                   <TrendingUp className="w-6 h-6 text-green-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">+24% Sales Growth</p>
-                  <p className="text-xs text-slate-500">This month vs last</p>
+                  <p className="text-sm font-semibold text-white">+24% Sales Growth</p>
+                  <p className="text-xs text-slate-400">This month vs last</p>
                 </div>
               </motion.div>
 
@@ -221,16 +221,16 @@ function Hero() {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
-                className="absolute -top-8 -right-8 z-30 bg-white p-3 rounded-xl shadow-xl border border-slate-100"
+                className="absolute -top-8 -right-8 z-30 bg-slate-900/80 backdrop-blur-md p-3 rounded-xl shadow-2xl border border-white/10"
               >
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-8 h-8 rounded-full bg-[#FF6A00]/10 flex items-center justify-center">
                     <CheckCircle2 className="w-4 h-4 text-[#FF6A00]" />
                   </div>
-                  <span className="text-sm font-semibold text-slate-900">Order Fulfilled</span>
+                  <span className="text-sm font-semibold text-white">Order Fulfilled</span>
                 </div>
-                <div className="h-2 w-24 bg-slate-100 rounded-full mb-1"></div>
-                <div className="h-2 w-16 bg-slate-100 rounded-full"></div>
+                <div className="h-2 w-24 bg-slate-700 rounded-full mb-1"></div>
+                <div className="h-2 w-16 bg-slate-700 rounded-full"></div>
               </motion.div>
             </div>
           </FadeIn>
